@@ -1,0 +1,172 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\TestProject_ACD_Solutions\\OrderSalesManagement_backend\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{B5F96910-7250-47CE-BFB7-DAE2EB8AFF85}|OrderSalesManagement\\OrderSalesManagement.csproj|d:\\testproject_acd_solutions\\ordersalesmanagement_backend\\ordersalesmanagement\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B5F96910-7250-47CE-BFB7-DAE2EB8AFF85}|OrderSalesManagement\\OrderSalesManagement.csproj|solutionrelative:ordersalesmanagement\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B5F96910-7250-47CE-BFB7-DAE2EB8AFF85}|OrderSalesManagement\\OrderSalesManagement.csproj|d:\\testproject_acd_solutions\\ordersalesmanagement_backend\\ordersalesmanagement\\services\\iauthservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B5F96910-7250-47CE-BFB7-DAE2EB8AFF85}|OrderSalesManagement\\OrderSalesManagement.csproj|solutionrelative:ordersalesmanagement\\services\\iauthservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B5F96910-7250-47CE-BFB7-DAE2EB8AFF85}|OrderSalesManagement\\OrderSalesManagement.csproj|d:\\testproject_acd_solutions\\ordersalesmanagement_backend\\ordersalesmanagement\\data\\orderrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B5F96910-7250-47CE-BFB7-DAE2EB8AFF85}|OrderSalesManagement\\OrderSalesManagement.csproj|solutionrelative:ordersalesmanagement\\data\\orderrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B5F96910-7250-47CE-BFB7-DAE2EB8AFF85}|OrderSalesManagement\\OrderSalesManagement.csproj|d:\\testproject_acd_solutions\\ordersalesmanagement_backend\\ordersalesmanagement\\controllers\\orderscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B5F96910-7250-47CE-BFB7-DAE2EB8AFF85}|OrderSalesManagement\\OrderSalesManagement.csproj|solutionrelative:ordersalesmanagement\\controllers\\orderscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B5F96910-7250-47CE-BFB7-DAE2EB8AFF85}|OrderSalesManagement\\OrderSalesManagement.csproj|d:\\testproject_acd_solutions\\ordersalesmanagement_backend\\ordersalesmanagement\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B5F96910-7250-47CE-BFB7-DAE2EB8AFF85}|OrderSalesManagement\\OrderSalesManagement.csproj|solutionrelative:ordersalesmanagement\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B5F96910-7250-47CE-BFB7-DAE2EB8AFF85}|OrderSalesManagement\\OrderSalesManagement.csproj|d:\\testproject_acd_solutions\\ordersalesmanagement_backend\\ordersalesmanagement\\models\\ordermodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B5F96910-7250-47CE-BFB7-DAE2EB8AFF85}|OrderSalesManagement\\OrderSalesManagement.csproj|solutionrelative:ordersalesmanagement\\models\\ordermodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B5F96910-7250-47CE-BFB7-DAE2EB8AFF85}|OrderSalesManagement\\OrderSalesManagement.csproj|d:\\testproject_acd_solutions\\ordersalesmanagement_backend\\ordersalesmanagement\\services\\authservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B5F96910-7250-47CE-BFB7-DAE2EB8AFF85}|OrderSalesManagement\\OrderSalesManagement.csproj|solutionrelative:ordersalesmanagement\\services\\authservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B5F96910-7250-47CE-BFB7-DAE2EB8AFF85}|OrderSalesManagement\\OrderSalesManagement.csproj|d:\\testproject_acd_solutions\\ordersalesmanagement_backend\\ordersalesmanagement\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{B5F96910-7250-47CE-BFB7-DAE2EB8AFF85}|OrderSalesManagement\\OrderSalesManagement.csproj|solutionrelative:ordersalesmanagement\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B5F96910-7250-47CE-BFB7-DAE2EB8AFF85}|OrderSalesManagement\\OrderSalesManagement.csproj|d:\\testproject_acd_solutions\\ordersalesmanagement_backend\\ordersalesmanagement\\ordersalesmanagement.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{B5F96910-7250-47CE-BFB7-DAE2EB8AFF85}|OrderSalesManagement\\OrderSalesManagement.csproj|solutionrelative:ordersalesmanagement\\ordersalesmanagement.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 3,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "OrderModels.cs",
+              "DocumentMoniker": "D:\\TestProject_ACD_Solutions\\OrderSalesManagement_backend\\OrderSalesManagement\\Models\\OrderModels.cs",
+              "RelativeDocumentMoniker": "OrderSalesManagement\\Models\\OrderModels.cs",
+              "ToolTip": "D:\\TestProject_ACD_Solutions\\OrderSalesManagement_backend\\OrderSalesManagement\\Models\\OrderModels.cs",
+              "RelativeToolTip": "OrderSalesManagement\\Models\\OrderModels.cs",
+              "ViewState": "AgIAAEEAAAAAAAAAAIA4wEcAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-30T20:04:56.188Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\TestProject_ACD_Solutions\\OrderSalesManagement_backend\\OrderSalesManagement\\appsettings.json",
+              "RelativeDocumentMoniker": "OrderSalesManagement\\appsettings.json",
+              "ToolTip": "D:\\TestProject_ACD_Solutions\\OrderSalesManagement_backend\\OrderSalesManagement\\appsettings.json",
+              "RelativeToolTip": "OrderSalesManagement\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-11-30T17:04:25.754Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\TestProject_ACD_Solutions\\OrderSalesManagement_backend\\OrderSalesManagement\\Program.cs",
+              "RelativeDocumentMoniker": "OrderSalesManagement\\Program.cs",
+              "ToolTip": "D:\\TestProject_ACD_Solutions\\OrderSalesManagement_backend\\OrderSalesManagement\\Program.cs",
+              "RelativeToolTip": "OrderSalesManagement\\Program.cs",
+              "ViewState": "AgIAACkAAAAAAAAAAAAAAC8AAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-29T16:37:59.394Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "OrdersController.cs",
+              "DocumentMoniker": "D:\\TestProject_ACD_Solutions\\OrderSalesManagement_backend\\OrderSalesManagement\\Controllers\\OrdersController.cs",
+              "RelativeDocumentMoniker": "OrderSalesManagement\\Controllers\\OrdersController.cs",
+              "ToolTip": "D:\\TestProject_ACD_Solutions\\OrderSalesManagement_backend\\OrderSalesManagement\\Controllers\\OrdersController.cs",
+              "RelativeToolTip": "OrderSalesManagement\\Controllers\\OrdersController.cs",
+              "ViewState": "AgIAAMoAAAAAAAAAAADgv9MAAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-29T16:35:00.054Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "OrderSalesManagement.csproj",
+              "DocumentMoniker": "D:\\TestProject_ACD_Solutions\\OrderSalesManagement_backend\\OrderSalesManagement\\OrderSalesManagement.csproj",
+              "RelativeDocumentMoniker": "OrderSalesManagement\\OrderSalesManagement.csproj",
+              "ToolTip": "D:\\TestProject_ACD_Solutions\\OrderSalesManagement_backend\\OrderSalesManagement\\OrderSalesManagement.csproj",
+              "RelativeToolTip": "OrderSalesManagement\\OrderSalesManagement.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-11-30T17:00:04.025Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "OrderRepository.cs",
+              "DocumentMoniker": "D:\\TestProject_ACD_Solutions\\OrderSalesManagement_backend\\OrderSalesManagement\\Data\\OrderRepository.cs",
+              "RelativeDocumentMoniker": "OrderSalesManagement\\Data\\OrderRepository.cs",
+              "ToolTip": "D:\\TestProject_ACD_Solutions\\OrderSalesManagement_backend\\OrderSalesManagement\\Data\\OrderRepository.cs",
+              "RelativeToolTip": "OrderSalesManagement\\Data\\OrderRepository.cs",
+              "ViewState": "AgIAAIQAAAAAAAAAAAAAAIQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-29T16:35:07.794Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "IAuthService.cs",
+              "DocumentMoniker": "D:\\TestProject_ACD_Solutions\\OrderSalesManagement_backend\\OrderSalesManagement\\Services\\IAuthService.cs",
+              "RelativeDocumentMoniker": "OrderSalesManagement\\Services\\IAuthService.cs",
+              "ToolTip": "D:\\TestProject_ACD_Solutions\\OrderSalesManagement_backend\\OrderSalesManagement\\Services\\IAuthService.cs",
+              "RelativeToolTip": "OrderSalesManagement\\Services\\IAuthService.cs",
+              "ViewState": "AgIAAAEAAAAAAAAAAAAvwAwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-30T20:09:59.478Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "AuthController.cs",
+              "DocumentMoniker": "D:\\TestProject_ACD_Solutions\\OrderSalesManagement_backend\\OrderSalesManagement\\Controllers\\AuthController.cs",
+              "RelativeDocumentMoniker": "OrderSalesManagement\\Controllers\\AuthController.cs",
+              "ToolTip": "D:\\TestProject_ACD_Solutions\\OrderSalesManagement_backend\\OrderSalesManagement\\Controllers\\AuthController.cs",
+              "RelativeToolTip": "OrderSalesManagement\\Controllers\\AuthController.cs",
+              "ViewState": "AgIAAEwAAAAAAAAAAAAcwGEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-30T20:15:32.127Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "AuthService.cs",
+              "DocumentMoniker": "D:\\TestProject_ACD_Solutions\\OrderSalesManagement_backend\\OrderSalesManagement\\Services\\AuthService.cs",
+              "RelativeDocumentMoniker": "OrderSalesManagement\\Services\\AuthService.cs",
+              "ToolTip": "D:\\TestProject_ACD_Solutions\\OrderSalesManagement_backend\\OrderSalesManagement\\Services\\AuthService.cs",
+              "RelativeToolTip": "OrderSalesManagement\\Services\\AuthService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAEwAUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-30T20:08:28.95Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
