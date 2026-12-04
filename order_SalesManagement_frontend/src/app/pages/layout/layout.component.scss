@@ -1,0 +1,379 @@
+/* Main Layout */
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+    background: #f4f7fc;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 255px;
+    min-width: 255px;
+    background: #172554;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    padding: 25px 16px 15px;
+}
+
+/* Brand */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 10px 30px;
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: #3b82f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.brand h4 {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.brand small {
+    color: #a5b4fc;
+    font-size: 11px;
+}
+
+/* Menu */
+.menu-heading {
+    color: #94a3b8;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 12px 12px;
+}
+
+.account-heading {
+    margin-top: 20px;
+}
+
+.nav-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.nav-menu a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 15px;
+    border-radius: 9px;
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+.nav-menu a i {
+    font-size: 18px;
+}
+
+.nav-menu a:hover {
+    background: #263b70;
+    color: #fff;
+    transform: translateX(3px);
+}
+
+.nav-menu a.active {
+    background: #3b82f6;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+}
+
+/* Sidebar Bottom */
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.support-card {
+    background: #263b70;
+    border-radius: 12px;
+    padding: 15px;
+    margin: 15px 0;
+}
+
+.support-card i {
+    font-size: 23px;
+    color: #60a5fa;
+}
+
+.support-card h6 {
+    margin: 8px 0 4px;
+    font-weight: 600;
+}
+
+.support-card small {
+    color: #cbd5e1;
+    font-size: 11px;
+}
+
+.logout-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 15px;
+    color: #fca5a5;
+    text-decoration: none;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.logout-link:hover {
+    background: #7f1d1d;
+    color: #fff;
+}
+
+/* Main Section */
+.main-section {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+.top-header {
+    height: 75px;
+    background: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    border-bottom: 1px solid #e9edf5;
+}
+
+.header-left h5 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    color: #172554;
+}
+
+.header-left small {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.welcome-text {
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+}
+
+.welcome-text span {
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.welcome-text strong {
+    color: #172554;
+    font-size: 14px;
+}
+
+.user-avatar {
+    width: 42px;
+    height: 42px;
+    background: #dbeafe;
+    color: #2563eb;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+}
+
+/* Welcome Banner */
+.welcome-banner {
+    margin: 25px 30px 10px;
+    padding: 25px 30px;
+    background: linear-gradient(110deg, #1e3a8a, #2563eb);
+    color: white;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.15);
+}
+
+.welcome-banner h2 {
+    font-size: 23px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.welcome-banner p {
+    color: #dbeafe;
+    margin: 0;
+    font-size: 13px;
+}
+
+.welcome-icon {
+    font-size: 55px;
+    color: #bfdbfe;
+    opacity: 0.8;
+}
+
+/* Page Content */
+.page-content {
+    flex: 1;
+    padding: 20px 30px;
+}
+
+.footer {
+    padding: 15px 30px;
+    text-align: center;
+    font-size: 11px;
+    color: #94a3b8;
+    background: #fff;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+
+    .sidebar {
+        width: 75px;
+        min-width: 75px;
+        padding: 20px 8px;
+    }
+
+    .brand {
+        justify-content: center;
+        padding: 0 0 25px;
+    }
+
+    .brand>div:last-child,
+    .menu-heading,
+    .nav-menu a span,
+    .support-card,
+    .logout-link span {
+        display: none;
+    }
+
+    .nav-menu a,
+    .logout-link {
+        justify-content: center;
+        padding: 14px 8px;
+    }
+
+    .nav-menu a i,
+    .logout-link i {
+        font-size: 20px;
+        margin: 0;
+    }
+
+    .top-header {
+        padding: 0 12px;
+    }
+
+    .welcome-banner {
+        margin: 15px;
+        padding: 20px;
+    }
+
+    .welcome-banner h2 {
+        font-size: 18px;
+    }
+
+    .page-content {
+        padding: 15px;
+    }
+}
+
+/* Main Layout */
+.app-layout {
+    display: flex;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+}
+
+/* Sidebar - Fixed */
+.sidebar {
+    width: 260px;
+    min-width: 260px;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Main Section */
+.main-section {
+    flex: 1;
+    min-width: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Header - Fixed */
+.top-header {
+    flex-shrink: 0;
+}
+
+/* Welcome Banner - Fixed */
+.welcome-banner {
+    flex-shrink: 0;
+}
+
+/* Only Component Content Scrolls */
+.page-content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 20px;
+}
+
+/* Footer - Fixed */
+.footer {
+    flex-shrink: 0;
+}
+
+/* Optional scrollbar styling */
+.page-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.page-content::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+.page-content::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 75px;
+        min-width: 75px;
+    }
+}

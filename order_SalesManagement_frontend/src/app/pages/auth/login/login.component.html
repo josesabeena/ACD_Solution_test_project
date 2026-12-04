@@ -1,0 +1,75 @@
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+
+            <div class="card shadow p-4">
+
+                <h3 class="text-center mb-4">
+                    Order Sales Login
+                </h3>
+
+                <form #loginForm="ngForm" (ngSubmit)="login()">
+
+                    <!-- Email -->
+                    <div class="mb-3">
+                        <label class="form-label">Email <span class="text-danger">*</span></label>
+
+                        <input type="email" class="form-control" name="email" [(ngModel)]="email" #emailField="ngModel"
+                            placeholder="Enter your email" required email />
+
+                        <div class="text-danger mt-1"
+                            *ngIf="emailField.invalid && (emailField.touched || loginForm.submitted)">
+
+                            <small *ngIf="emailField.errors?.['required']">
+                                Email is required.
+                            </small>
+
+                            <small *ngIf="emailField.errors?.['email']">
+                                Please enter a valid email address.
+                            </small>
+
+                        </div>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="mb-3">
+                        <label class="form-label">Password <span class="text-danger">*</span></label>
+
+                        <input type="password" class="form-control" name="password" [(ngModel)]="password"
+                            #passwordField="ngModel" placeholder="Enter your password" required />
+
+                        <div class="text-danger mt-1"
+                            *ngIf="passwordField.invalid && (passwordField.touched || loginForm.submitted)">
+
+                            <small>
+                                Password is required.
+                            </small>
+
+                        </div>
+                    </div>
+
+                    <!-- API Error -->
+                    <div class="text-danger mb-3" *ngIf="errorMessage">
+                        {{ errorMessage }}
+                    </div>
+
+                    <!-- Login Button -->
+                    <button type="submit" class="btn btn-primary w-100" [disabled]="loginForm.invalid">
+
+                        Login
+
+                    </button>
+
+                </form>
+
+                <div class="text-center mt-3">
+                    <a routerLink="/auth/register">
+                        Create New Account
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>

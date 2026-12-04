@@ -1,0 +1,117 @@
+<div class="app-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="bi bi-cart-check-fill"></i>
+            </div>
+            <div>
+                <h4>SalesPro</h4>
+                <small>Management System</small>
+            </div>
+        </div>
+
+        <div class="menu-heading">MAIN MENU</div>
+
+        <nav class="nav-menu">
+
+            <a routerLink="/dashboard" routerLinkActive="active">
+                <i class="bi bi-grid-1x2-fill"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a routerLink="/order" routerLinkActive="active">
+                <i class="bi bi-receipt"></i>
+                <span>Sales Orders</span>
+            </a>
+
+            <a routerLink="/products" routerLinkActive="active">
+                <i class="bi bi-box-seam"></i>
+                <span>Products</span>
+            </a>
+
+            <a routerLink="/customers" routerLinkActive="active">
+                <i class="bi bi-people"></i>
+                <span>Customers</span>
+            </a>
+
+        </nav>
+
+        <div class="menu-heading account-heading">ACCOUNT</div>
+
+        <nav class="nav-menu">
+
+            <a routerLink="/profile" routerLinkActive="active">
+                <i class="bi bi-person-circle"></i>
+                <span>My Profile</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <!-- <div class="support-card">
+                <i class="bi bi-headset"></i>
+                <h6>Need Help?</h6>
+                <small>Contact your administrator</small>
+            </div> -->
+
+            <a class="logout-link" (click)="logout()">
+                <i class="bi bi-box-arrow-right"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- Main Section -->
+    <div class="main-section">
+
+        <!-- Header -->
+        <header class="top-header">
+
+            <div class="header-left">
+                <h5>Sales Order Management</h5>
+                <small>Manage your business efficiently</small>
+            </div>
+
+            <div class="header-right">
+
+                <div class="welcome-text">
+                    <span>Welcome back,</span>
+                    <strong>{{ userName || 'Admin' }}</strong>
+                </div>
+
+                <div class="user-avatar">
+                    <i class="bi bi-person-fill"></i>
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- Welcome Banner -->
+        <!--    <div class="welcome-banner">
+            <div>
+                <h2>Hello, {{ userName || 'Admin' }}! 👋</h2>
+                <p>Welcome to your Sales Order Management Dashboard.</p>
+            </div>
+
+            <div class="welcome-icon">
+                <i class="bi bi-bar-chart-line-fill"></i>
+            </div>
+        </div> -->
+
+        <!-- Page Content -->
+        <main class="page-content">
+            <router-outlet></router-outlet>
+        </main>
+
+        <footer class="footer">
+            © 2026 SalesPro. All Rights Reserved.
+        </footer>
+
+    </div>
+
+</div>

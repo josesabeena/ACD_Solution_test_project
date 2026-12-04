@@ -1,0 +1,88 @@
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Order Management</h2>
+        <button class="btn btn-primary" (click)="newOrder()">Add New Order</button>
+    </div>
+
+    <div class="row mb-3" *ngIf="!showForm">
+        <div class="col-md-3">
+            <!--   <select class="form-select" [(ngModel)]="type" (change)="loadOrders()">
+                <option value="">All Types</option>
+                <option value="Purchase">Purchase</option>
+                <option value="Sale">Sale</option>
+            </select> -->
+
+            <ng-select [items]="orderTypes" bindLabel="text" bindValue="id" [(ngModel)]="type"
+                placeholder="Search Order type" [searchable]="true" [clearable]="true" (change)="loadOrders($event)">
+
+            </ng-select>
+        </div>
+        <div class="col-md-5">
+            <input class="form-control" placeholder="Search order number or account" [(ngModel)]="search"
+                (input)="loadOrders($event)">
+        </div>
+    </div>
+
+    <div class="table-responsive" *ngIf="!showForm"><!--  -->
+        <table class="table table-bordered table-striped">
+            <thead class="table-light">
+                <tr>
+                    <th>Sl No.</th>
+                    <th>Type</th>
+                    <th>Order No.</th>
+                    <th>Date</th>
+                    <th>Account Type</th>
+                    <th>Account Name</th>
+                    <th>Mobile</th>
+                    <th>Amount</th>
+                    <th>Discount</th>
+                    <th>Net Amount</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let o of orders; let i = index">
+                    <td>{{i + 1}}</td>
+                    <td>{{o.orderType}}</td>
+                    <td>{{o.orderNo}}</td>
+                    <td>{{o.orderDate | date:'dd-MMM-yyyy'}}</td>
+                    <td>{{o.accountType}}</td>
+                    <td>{{o.accountName}}</td>
+                    <td>{{o.contactNumber}}</td>
+                    <td>{{o.itemAmount | number:'1.2-2'}}</td>
+                    <td>{{o.discount | number:'1.2-2'}}</td>
+                    <td>{{o.totalAmount | number:'1.2-2'}}</td>
+                    <!-- <td>
+                        <button class="btn btn-sm btn-warning me-1" (click)="edit(o.orderNo)">Edit</button>
+                        <button class="btn btn-sm btn-danger" (click)="remove(o.orderNo)">Delete</button>
+                        <button class="btn btn-sm btn-secondary ms-1" (click)="print(o.orderNo)">Print</button>
+                    </td> -->
+                    <td class="text-center">
+
+                        <!-- Edit -->
+                        <button class="btn btn-sm btn-link text-primary" title="Edit" (click)="edit(o.orderNo)">
+                            <i class="bi bi-pencil-square fs-5"></i>
+                        </button>
+
+                        <!-- Delete -->
+                        <button class="btn btn-sm btn-link text-danger" title="Delete" (click)="remove(o.orderNo)">
+                            <i class="bi bi-trash fs-5"></i>
+                        </button>
+
+                        <!-- Print -->
+                        <button class="btn btn-sm btn-link text-secondary" title="Print" (click)="print(o.orderNo)">
+                            <i class="bi bi-printer fs-5"></i>
+                        </button>
+
+                    </td>
+                </tr>
+                <tr *ngIf="orders.length === 0">
+                    <td colspan="11" class="text-center">No orders found.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <app-order-form *ngIf="showForm" [orderId]="selectedId" (saved)="closeForm()"
+        (cancelled)="closeForm()"></app-order-form>
+</div>

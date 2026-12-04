@@ -1,0 +1,111 @@
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+
+        <h4>Stock Details</h4>
+
+        <div class="d-flex align-items-center gap-2">
+            <label>Show:</label>
+
+            <select class="form-select form-select-sm" style="width: 80px" [value]="pageSize"
+                (change)="onPageSizeChange(+$any($event.target).value)">
+
+                <option [value]="5">5</option>
+                <option [value]="10">10</option>
+                <option [value]="20">20</option>
+                <option [value]="50">50</option>
+
+            </select>
+        </div>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-striped table-hover">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>S.No</th>
+                    <th>Item Code</th>
+                    <th>Item Name</th>
+                    <th>UOM</th>
+                    <th>Purchase Price</th>
+                    <th>Sale Price</th>
+                    <th>In Qty</th>
+                    <th>Out Qty</th>
+                    <th>Stock Qty</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr *ngFor="let item of paginatedStockList; let i = index">
+
+                    <td>{{ (currentPage - 1) * pageSize + i + 1 }}</td>
+                    <td>{{ item.itemCode }}</td>
+                    <td>{{ item.itemName }}</td>
+                    <td>{{ item.itemUOM }}</td>
+                    <td>{{ item.purchasePrice | number:'1.2-2' }}</td>
+                    <td>{{ item.salePrice | number:'1.2-2' }}</td>
+                    <td>{{ item.inQty }}</td>
+                    <td>{{ item.outQty }}</td>
+                    <td><strong>{{ item.stockQty }}</strong></td>
+
+                </tr>
+
+                <tr *ngIf="stockList.length === 0">
+                    <td colspan="9" class="text-center text-muted">
+                        No stock records found
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- Pagination -->
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap">
+
+        <div class="text-muted small">
+            Showing
+            {{ stockList.length === 0 ? 0 : (currentPage - 1) * pageSize + 1 }}
+            to
+            {{ Math.min(currentPage * pageSize, stockList.length) }}
+            of {{ stockList.length }} records
+        </div>
+
+        <nav>
+            <ul class="pagination pagination-sm mb-0">
+
+                <li class="page-item" [class.disabled]="currentPage === 1">
+                    <button class="page-link" (click)="changePage(currentPage - 1)">
+                        Previous
+                    </button>
+                </li>
+
+                <li class="page-item" *ngFor="let page of pages" [class.active]="currentPage === page">
+
+                    <button class="page-link" (click)="changePage(page)">
+                        {{ page }}
+                    </button>
+
+                </li>
+
+                <li class="page-item" [class.disabled]="currentPage === totalPages || totalPages === 0">
+
+                    <button class="page-link" (click)="changePage(currentPage + 1)">
+                        Next
+                    </button>
+
+                </li>
+
+            </ul>
+        </nav>
+
+    </div>
+
+</div>
