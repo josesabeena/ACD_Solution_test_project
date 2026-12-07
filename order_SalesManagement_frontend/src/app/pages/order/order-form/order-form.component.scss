@@ -1,0 +1,28 @@
+/* Label styling */
+.form-label {
+    font-size: 16px;
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+/* New Account button */
+.new-account-btn {
+    height: 38px;
+    width: 100%;
+    white-space: nowrap;
+    font-size: 15px;
+    font-weight: 500;
+    border-radius: 6px;
+    margin-bottom: 0;
+}
+
+.txt-style {
+    font-weight: bold;
+}
+
+.ng-dropdown-panel .ng-option {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: unset !important;
+}

@@ -16,13 +16,13 @@ export class OrderFormComponent implements OnInit {
   @Input() orderId?: number;
   @Output() saved = new EventEmitter<void>();
   @Output() cancelled = new EventEmitter<void>();
-
+  availableItems: any[] = [];
   order: any = this.emptyOrder();
   accounts: any = [];
   items: any[] = [];
   itemSearch = '';
   selectedItemId = {};
-  line: any = { quantity: 1, unitPrice: 0, discount: 0, tax: 0 };
+  line: any = { quantity: 0, unitPrice: 0, discount: 0, tax: 0 };
   showAccount = false;
   showItem = false;
   newAccount: any = { accountName: '', contactNumber: '', emailAddress: '' };
@@ -38,10 +38,12 @@ export class OrderFormComponent implements OnInit {
     { id: 4, name: 'Canada' },
     { id: 5, name: 'Australia' }
   ];
+  ordertext: string = '';
   constructor(private api: CommonService, public alert: AlertService, public pdfService: PdfService) { this.loadAccounts(); }
   ngOnInit(): void {
     console.log("orderId", this.orderId);
     this.searchItems();
+    this.ordertext = 'Purchase order';
   }
 
   onCountryChange(event: any) {
@@ -84,10 +86,19 @@ export class OrderFormComponent implements OnInit {
     }
 
   }
+  showHideAccountSection(): void {
+    this.showAccount = true
+    this.newAccount = { accountName: '', contactNumber: '', emailAddress: '' };
+  }
+
   selectOrderType(event: any) {
-    console.log("event", event);
+    console.log("event", event.id);
+    this.order.accountID = '';
+    this.ordertext = event.id === 'Sale' ? 'Sales Order' : 'Purchase Order';
+    this.loadAccounts();
   }
   emptyOrder() {
+
     return {
       orderDate: new Date().toISOString().substring(0, 10), orderType: 'Purchase',
       accountID: null, reference: '', narration: '', details: [] as any[]
@@ -120,7 +131,7 @@ export class OrderFormComponent implements OnInit {
 
       if (res.status == true) {
         this.accounts = res.data;
-
+        console.log("this.accounts", this.accounts);
       } else {
         this.accounts = []
       }
@@ -137,17 +148,47 @@ export class OrderFormComponent implements OnInit {
     this.api.get(url, this.itemSearch).subscribe((res: any) => {
       if (res.status == true) {
         this.items = res.data;
+        this.availableItems = this.items;
+
       } else {
         this.items = []
       }
 
     });
   }
+  onPriceChange(value: string, line: any) {
+
+    // Remove commas
+    let amount = value.replace(/,/g, '');
+
+    // Allow only numbers and decimal
+    amount = amount.replace(/[^0-9.]/g, '');
+
+    line.unitPrice = amount ? Number(amount) : 0;
+
+    this.gettax(null);
+  }
+  onDiscountChange
+    (value: string, line: any) {
+
+    // Remove commas
+    let amount = value.replace(/,/g, '');
+
+    // Allow only numbers and decimal
+    amount = amount.replace(/[^0-9.]/g, '');
+
+    line.discount = amount ? Number(amount) : 0;
+
+    this.gettax(null);
+  }
   selectItem(event: any) {
+    console.log("selectItem", event, this.selectedItemId);
     const item = event //this.items.find(i => i.itemID === Number(this.selectedItemId));
+
+
     if (!item) return;
     let unitprice = this.order.orderType === 'Purchase' ? item.purchasePrice : item.salePrice
-    let quantity = 1;
+    let quantity = 0;
     let total = quantity * unitprice;
     let discount = total - 0
 
@@ -157,7 +198,7 @@ export class OrderFormComponent implements OnInit {
       itemID: item.itemID,
       itemName: item.itemName,
       itemUOM: item.itemUOM,
-      quantity: 1,
+      quantity: 0,
       unitPrice: this.order.orderType === 'Purchase' ? item.purchasePrice : item.salePrice,
       discount: 0, stockQty: item.stockQty,
       tax: taxval
@@ -165,18 +206,24 @@ export class OrderFormComponent implements OnInit {
 
 
   }
-  /*   addLine() {
-      if (!this.line.itemID || this.line.quantity <= 0) { this.alert.warning('Select an item and enter a valid quantity.'); return; }
-      if (this.line.discount > this.line.quantity * this.line.unitPrice) { alert('Discount cannot exceed amount.'); return; }
-      if (this.order.orderType === 'Sale' && this.line.quantity > this.line.stockQty) {
-        this.alert.warning(`Available stock is ${this.line.stockQty}.`); return;
-      }
-      const itemAmount = this.line.quantity * this.line.unitPrice;
-      this.order.details.push({ ...this.line, itemAmount, totalAmount: itemAmount - this.line.discount });
-      this.selectedItemId = 0; this.line = { quantity: 1, unitPrice: 0, discount: 0 };
-    } */
+  clearSelectedItem() {
+    //   this.line.itemID = 0;
+    //   this.line.itemCode = '';
+    //   this.line.itemName = '';
+
+    this.line.quantity = 0;
+    this.line.unitPrice = 0;
+    this.line.discount = 0;
+    this.line.tax = 0;
+    this.line.stockQty = 0;
+  }
 
   addLine() {
+
+    if (!this.order.accountID) {
+      this.alert.warning('Select an account.');
+      return;
+    }
 
     if (!this.line.itemID || this.line.quantity <= 0) {
       this.alert.warning('Select an item and enter a valid quantity.');
@@ -190,6 +237,7 @@ export class OrderFormComponent implements OnInit {
 
     if (this.order.orderType === 'Sale' && this.line.quantity > this.line.stockQty) {
       this.alert.warning(`Available stock is ${this.line.stockQty}.`);
+
       return;
     }
 
@@ -197,6 +245,7 @@ export class OrderFormComponent implements OnInit {
     const selectedItem = this.items.find(
       (x: any) => x.itemID == this.line.itemID
     );
+
 
     const itemAmount = this.line.quantity * this.line.unitPrice;
 
@@ -221,6 +270,19 @@ export class OrderFormComponent implements OnInit {
       tax: 0
     };
 
+    const selectedItemIDs = this.order.details
+      .map((x: any) => Number(x.itemID));
+
+    this.availableItems = this.items.filter((item: any) =>
+      !selectedItemIDs.includes(Number(item.itemID))
+    );
+
+
+  }
+
+  showHideItems() {
+    this.showItem = true
+    this.newItem = { itemCode: '', itemName: '', itemUOM: '', purchasePrice: 0, salePrice: 0 };
   }
 
   gettax(e: any) {
@@ -243,6 +305,12 @@ export class OrderFormComponent implements OnInit {
       .then((result) => {
         if (result.isConfirmed) {
           this.order.details.splice(index, 1);
+          const selectedItemIDs = this.order.details
+            .map((x: any) => Number(x.itemID));
+
+          this.availableItems = this.items.filter((item: any) =>
+            !selectedItemIDs.includes(Number(item.itemID))
+          );
         }
       });
   }
@@ -250,16 +318,47 @@ export class OrderFormComponent implements OnInit {
 
 
   public saveAccount(): void {
-    const accountType = this.order.orderType === 'Purchase' ? 'Supplier' : 'Customer';
 
-    let postData = { ... this.newAccount, accountType };
+    if (!this.newAccount.accountName?.trim()) {
+      this.alert.error('Please enter account name');
+      return;
+    }
+
+    if (!/^[0-9]{10}$/.test(this.newAccount.contactNumber || '')) {
+      this.alert.error('Please enter a valid 10-digit mobile number');
+      return;
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailPattern.test(this.newAccount.emailAddress || '')) {
+      this.alert.error('Please enter a valid email address');
+      return;
+    }
+
+    const accountType = this.order.orderType === 'Purchase' ? 'Supplier' : 'Customer';
+    /* { ... this.newAccount, accountType }; */
+    let postData = {
+      accountName: this.newAccount.accountName,
+      accountType: accountType,
+      contactNumber: this.newAccount.contactNumber.toString(),
+      emailAddress: this.newAccount.emailAddress
+    }
+
     let url = environment.url + ApiUrls.AddAccount
 
     this.api.post(url, postData)
 
       .subscribe((r: any) => {
-        console.log("createEvent", r);
-        this.order.accountID = r.accountID; this.showAccount = false; this.loadAccounts();
+        console.log("saveAccount", r);
+
+        this.loadAccounts();
+        setTimeout(() => {
+          this.order.accountID = r.data.accountID; this.showAccount = false;
+          this.newAccount = { accountName: '', contactNumber: '', emailAddress: '' };
+        }, 500);
+
+
 
       });
 
@@ -274,11 +373,14 @@ export class OrderFormComponent implements OnInit {
       (res: any) => {
         if (res.status == true) {
           this.showItem = false; this.searchItems();
-          this.selectedItemId = res.data[0];
-
-
-          // setTimeout(() => this.selectItem(), 300);
+          this.selectedItemId = res.data.itemCode;
+          // this.newItem.itemCode = res.data.itemID;;
+          let val = res.data
+          this.newItem = { itemCode: '', itemName: '', itemUOM: '', purchasePrice: 0, salePrice: 0 };
+          setTimeout(() => { this.selectItem(val); }, 300);
         } else {
+          this.newItem = { itemCode: '', itemName: '', itemUOM: '', purchasePrice: 0, salePrice: 0 };
+          this.alert.error(res.message)
           this.showItem = false; this.searchItems();
           this.selectedItemId = {};
         }
@@ -291,35 +393,6 @@ export class OrderFormComponent implements OnInit {
     this.showItem = false
     this.newItem = { itemCode: '', itemName: '', itemUOM: 'Nos', purchasePrice: 0, salePrice: 0 };
   }
-  /*   save() { 
-  
-      if (!this.order.accountID) { this.alert.warning('Select an account.'); return; }
-      if (!this.order.details.length) { this.alert.warning('Add at least one item.'); return; }
-      const payload = {
-        ...this.order,
-        details: this.order.details.map((d: any) => ({
-          itemID: d.itemID, quantity: d.quantity, unitPrice: d.unitPrice,
-          discount: d.discount, reference: d.reference, narration: d.narration
-        })),
-        orderId: this.orderId
-      };
-  
-  
-      let url = environment.url + ApiUrls.CreateOrder
-  
-  
-  
-      this.api.post(url, payload).subscribe(
-        (res: any) => {
-          if (res.status == true) {
-            this.alert.success(`Order saved. Order No: ${res.data.orderNo}`); this.saved.emit();
-          }
-  
-  
-        });
-    } */
-
-
   save() {
 
     if (!this.order.accountID) {
@@ -389,10 +462,16 @@ export class OrderFormComponent implements OnInit {
   }
 
   windowPrint() { /* window.print(); */
-    console.log("this.order", this.order)
+    console.log("this.order", this.order,)
 
-    if (this.order?.details.length > 0)
+
+
+    if (this.order?.details.length > 0) {
       this.pdfService.generateOrderPDF(this.order);
+    } else {
+      this.alert.error("Please add an items to view")
+    }
+
 
   }
 

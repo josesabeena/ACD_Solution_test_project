@@ -156,3 +156,4 @@ D:\TestProject_ACD_Solutions\OrderSalesManagement_backend\OrderSalesManagement\o
 D:\TestProject_ACD_Solutions\OrderSalesManagement_backend\OrderSalesManagement\obj\Debug\net8.0\OrderSalesManagement.pdb
 D:\TestProject_ACD_Solutions\OrderSalesManagement_backend\OrderSalesManagement\obj\Debug\net8.0\OrderSalesManagement.genruntimeconfig.cache
 D:\TestProject_ACD_Solutions\OrderSalesManagement_backend\OrderSalesManagement\obj\Debug\net8.0\ref\OrderSalesManagement.dll
+D:\TestProject_ACD_Solutions\OrderSalesManagement_backend\OrderSalesManagement\obj\Debug\net8.0\OrderSalesManagement.sourcelink.json

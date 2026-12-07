@@ -147,12 +147,12 @@ public class OrdersController : ControllerBase
                 ));
             }
 
-            var itemID = await _repo.AddItem(item);
+            var result = await _repo.AddItem(item);
 
             return Ok(new APIResponse<object>(
                 true,
                 "Item created successfully.",
-                new { itemID }
+                result
             ));
         }
         catch (SqlException ex) when (ex.Number == 2627 || ex.Number == 2601)

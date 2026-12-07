@@ -51,6 +51,9 @@ export class OrderListComponent implements OnInit {
     console.log("event", event)
   }
   newOrder() { this.selectedId = undefined; this.showForm = true; }
+
+  goBack() { this.selectedId = undefined; this.showForm = false; }
+
   edit(id: number) { this.selectedId = id; this.showForm = true; }
   closeForm() { this.showForm = false; this.loadOrders(this.orderTypes[0].id); }
   /*   remove(id: number) {

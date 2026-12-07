@@ -84,20 +84,65 @@ public class OrderRepository
         return result;
     }
 
-    public async Task<int> AddItem(Item item)
+    public async Task<Item> AddItem(Item item)
     {
         using var con = new SqlConnection(_connectionString);
+
         using var cmd = new SqlCommand(@"
-            INSERT INTO MstItem(ItemCode,ItemName,ItemUOM,PurchasePrice,SalePrice)
-            OUTPUT INSERTED.ItemID
-            VALUES(@code,@name,@uom,@purchase,@sale)", con);
+        INSERT INTO MstItem
+        (
+            ItemCode,
+            ItemName,
+            ItemUOM,
+            PurchasePrice,
+            SalePrice
+        )
+        OUTPUT
+            INSERTED.ItemID,
+            INSERTED.ItemCode,
+            INSERTED.ItemName,
+            INSERTED.ItemUOM,
+            INSERTED.PurchasePrice,
+            INSERTED.SalePrice,
+            INSERTED.InQty,
+            INSERTED.OutQty,
+            INSERTED.StockQty
+        VALUES
+        (
+            @code,
+            @name,
+            @uom,
+            @purchase,
+            @sale
+        )", con);
+
         cmd.Parameters.AddWithValue("@code", item.ItemCode);
         cmd.Parameters.AddWithValue("@name", item.ItemName);
         cmd.Parameters.AddWithValue("@uom", item.ItemUOM);
         cmd.Parameters.AddWithValue("@purchase", item.PurchasePrice);
         cmd.Parameters.AddWithValue("@sale", item.SalePrice);
+
         await con.OpenAsync();
-        return (int)await cmd.ExecuteScalarAsync();
+
+        using var rd = await cmd.ExecuteReaderAsync();
+
+        if (await rd.ReadAsync())
+        {
+            return new Item
+            {
+                ItemID = Convert.ToInt32(rd["ItemID"]),
+                ItemCode = rd["ItemCode"].ToString(),
+                ItemName = rd["ItemName"].ToString(),
+                ItemUOM = rd["ItemUOM"].ToString(),
+                PurchasePrice = Convert.ToDecimal(rd["PurchasePrice"]),
+                SalePrice = Convert.ToDecimal(rd["SalePrice"]),
+                InQty = Convert.ToInt32(rd["InQty"]),
+                OutQty = Convert.ToInt32(rd["OutQty"]),
+                StockQty = Convert.ToInt32(rd["StockQty"])
+            };
+        }
+
+        return null;
     }
 
     public async Task<List<OrderListRow>> GetOrders(string? type, string? search)

@@ -1,111 +1,209 @@
 <div class="card">
     <div class="card-header">
-        <h4 class="mb-0">{{orderId ? 'Edit Order' : 'New Order'}}</h4>
+        <h4 class="mb-0">{{ ordertext}}</h4><!-- orderId ? 'Edit Order' : -->
     </div>
     <div class="card-body">
+
         <div class="row g-3">
-            <div class="col-md-3"><label class="form-label">Order No.</label>
-                <input class="form-control" [value]="orderId || 'Generated on save'" disabled>
+
+            <div class="col-md-2">
+                <label class="form-label txt-style">Order No.</label>
+                <input class="form-control" [value]="orderId || 'Auto Generated'" disabled>
             </div>
-            <div class="col-md-3"><label class="form-label">Order Date</label>
+
+            <div class="col-md-2">
+                <label class="form-label  txt-style">Order Date</label>
                 <input type="date" class="form-control" [(ngModel)]="order.orderDate">
             </div>
-            <div class="col-md-3"><label class="form-label">Order Type</label>
-                <!--  <select class="form-select" [(ngModel)]="order.orderType" (change)="typeChanged()">
-                    <option value="Purchase">Purchase</option>
-                    <option value="Sale">Sale</option>
-                </select> -->
 
-                <ng-select [items]="orderTypes" bindLabel="text" bindValue="id" [(ngModel)]="order.orderType"
-                    placeholder="Order Type" [searchable]="true" [clearable]="true" (change)="selectOrderType($event)">
-
+            <div class="col-md-3">
+                <label class="form-label  txt-style">Order Type</label>
+                <ng-select [disabled]="order.details.length>0" [items]="orderTypes" bindLabel="text" bindValue="id"
+                    [(ngModel)]="order.orderType" placeholder="Order Type" [searchable]="true" [clearable]="true"
+                    (change)="selectOrderType($event)">
                 </ng-select>
-
             </div>
-            <div class="col-md-3"><label class="form-label">Account</label>
-                <!--  <select class="form-select" [(ngModel)]="order.accountID">
-                    <option [ngValue]="0">Select account</option>
-                    <option *ngFor="let a of accounts" [ngValue]="a.accountID">
-                        {{a.accountName}}</option>
-                </select> -->
 
-                <ng-select [items]="accounts" bindLabel="accountName" bindValue="accountID"
-                    [(ngModel)]="order.accountID" placeholder="Search Account" [searchable]="true" [clearable]="true"
-                    (change)="selectAccount($event)">
-
+            <div class="col-md-3">
+                <label class="form-label  txt-style">Account </label>
+                <ng-select [disabled]="order.details.length>0" [items]="accounts" bindLabel="accountName"
+                    bindValue="accountID" [(ngModel)]="order.accountID" placeholder="Search Account" [searchable]="true"
+                    [clearable]="true" (change)="selectAccount($event)">
                 </ng-select>
+            </div>
 
+            <div class="col-md-2 d-flex align-items-end" *ngIf="!order.accountID">
+                <button class="btn btn-outline-primary new-account-btn" (click)="showHideAccountSection()">
+                    + New Account
+                </button>
             </div>
-            <div class="col-12">
-                <button class="btn btn-sm btn-outline-primary" (click)="showAccount=true">+ New Account</button>
-            </div>
+
         </div>
 
         <div class="border rounded p-3 mt-3" *ngIf="showAccount">
+
             <h5>New {{order.orderType === 'Purchase' ? 'Supplier' : 'Customer'}}</h5>
+
             <div class="row g-2">
-                <div class="col-md-3"><input class="form-control" placeholder="Account name"
-                        [(ngModel)]="newAccount.accountName"></div>
-                <div class="col-md-3"><input class="form-control" placeholder="Mobile number"
-                        [(ngModel)]="newAccount.contactNumber"></div>
-                <div class="col-md-3"><input class="form-control" placeholder="Email"
-                        [(ngModel)]="newAccount.emailAddress"></div>
-                <div class="col-md-3"><button class="btn btn-success" (click)="saveAccount()">Save Account</button>
-                    <button class="btn btn-secondary ms-1" (click)="showAccount=false">Close</button>
+
+                <!-- Account Name -->
+                <div class="col-md-3">
+
+                    <input class="form-control" placeholder="Account name *" [(ngModel)]="newAccount.accountName"
+                        #accountName="ngModel" required>
+
+                    <small class="text-danger" *ngIf="accountName.invalid && accountName.touched">
+                        Account name is required.
+                    </small>
                 </div>
+
+                <!-- Mobile Number -->
+                <div class="col-md-3">
+
+                    <input class="form-control" placeholder="Mobile number" type="number"
+                        [(ngModel)]="newAccount.contactNumber" #mobile="ngModel" required pattern="^[0-9]{10}$"
+                        maxlength="10" inputmode="numeric">
+
+                    <small class="text-danger" *ngIf="mobile.invalid && mobile.touched">
+                        <span *ngIf="mobile.errors?.['required']">
+                            Mobile number is required.
+                        </span>
+                        <span *ngIf="mobile.errors?.['pattern']">
+                            Enter a valid 10-digit mobile number.
+                        </span>
+                    </small>
+                </div>
+
+                <!-- Email -->
+                <div class="col-md-3">
+                    <input class="form-control" placeholder="Email" type="email" [(ngModel)]="newAccount.emailAddress"
+                        #email="ngModel" required email>
+
+                    <small class="text-danger" *ngIf="email.invalid && email.touched">
+                        <span *ngIf="email.errors?.['required']">
+                            Email is required.
+                        </span>
+                        <span *ngIf="email.errors?.['email']">
+                            Enter a valid email address.
+                        </span>
+                    </small>
+                </div>
+
+                <!-- Buttons -->
+                <div class="col-md-3">
+                    <button class="btn btn-success" (click)="saveAccount()">
+                        Save Account
+                    </button>
+
+                    <button class="btn btn-secondary ms-1" (click)="showAccount=false">
+                        Close
+                    </button>
+                </div>
+
             </div>
         </div>
-
         <hr>
+
+
         <h5>Order Details</h5>
         <div class="row g-2 align-items-end mb-2">
-            <div class="col-md-5"><label class="form-label">Search Item</label>
-                <!--  <input class="form-control" placeholder="Item code or name" [(ngModel)]="itemSearch"
-                    (input)="searchItems()"> -->
-                <!--  <select class="form-select mt-1" [(ngModel)]="selectedItemId" (change)="selectItem()">
-                    <option [ngValue]="0">Select item</option>
-                    <option *ngFor="let item of items" [ngValue]="item.itemID">
-                        {{item.itemCode}} - {{item.itemName}} (Stock: {{item.stockQty}})
-                    </option>
-                </select> -->
+            <div class="col-md-3"><label class="form-label  txt-style">Search Item</label>
 
-                <ng-select [items]="items" bindLabel="itemName" bindValue="itemCode" [(ngModel)]="selectedItemId"
-                    placeholder="Search Items" [searchable]="true" [clearable]="true" (change)="selectItem($event)">
 
+                <ng-select [items]="availableItems" bindLabel="itemName" bindValue="itemCode"
+                    [(ngModel)]="selectedItemId" placeholder="Search Items" [searchable]="true" [clearable]="true"
+                    (change)="selectItem($event)" (clear)="clearSelectedItem()">
+                    <ng-template ng-option-tmp let-item="item">
+                        <span [title]="item.itemName">
+                            {{ item.itemName }}
+                        </span>
+                    </ng-template>
+
+                    <ng-template ng-label-tmp let-item="item">
+                        <span [title]="item.itemName">
+                            {{ item.itemName }}
+                        </span>
+                    </ng-template>
                 </ng-select>
             </div>
-            <div class="col-md-2"><label class="form-label">Quantity</label>
+            <div class="col-md-1 d-flex align-items-end">
+                <button *ngIf="order.orderType === 'Purchase'" class="btn btn-outline-primary new-account-btn"
+                    (click)="showHideItems()">
+                    + Item
+                </button>
+            </div>
+            <!--  <div class="col-md-2 d-flex align-items-end"><label class="form-label"> </label>
+                <button *ngIf="order.orderType === 'Purchase'" class="btn btn-sm btn-outline-primary mb-2"
+                    (click)="showItem=true">+ New
+                    Item</button>
+            </div> -->
+            <div class="col-md-1"><label class="form-label text-end w-100  txt-style">Quantity</label>
                 <input type="number" min="1" class="form-control" [(ngModel)]="line.quantity" (input)="gettax($event)">
             </div>
-            <div class="col-md-2"><label class="form-label">Price</label>
+
+
+
+            <!--  <div class="col-md-2"><label class="form-label text-end w-100">Price</label>
                 <input type="number" min="0" class="form-control" [(ngModel)]="line.unitPrice" (input)="gettax($event)">
+            </div> -->
+            <div class="col-md-2">
+                <label class="form-label text-end w-100  txt-style">Price</label>
+                <input type="text" class="form-control text-end" [ngModel]="line.unitPrice | number:'1.2-2':'en-IN'"
+                    (ngModelChange)="onPriceChange($event, line)">
             </div>
-            <div class="col-md-2"><label class="form-label">Discount</label>
+
+
+            <!-- <div class="col-md-2"><label class="form-label text-end w-100">Discount</label>
                 <input type="number" min="0" class="form-control" [(ngModel)]="line.discount" (input)="gettax($event)">
+            </div> -->
+            <div class="col-md-2">
+                <label class="form-label text-end w-100  txt-style">Discount</label>
+                <input type="text" class="form-control text-end" [ngModel]="line.discount | number:'1.2-2':'en-IN'"
+                    (ngModelChange)="onDiscountChange($event, line)">
             </div>
-            <div class="col-md-2"><label class="form-label">Tax Amount </label>
-                <input type="number" min="0" class="form-control" [(ngModel)]="line.tax" readonly>
+            <div class="col-md-2"><label class="form-label text-end w-100  txt-style">Tax Amount </label>
+                <input type="number" min="0" class="form-control text-end" [(ngModel)]="line.tax" readonly>
             </div>
             <div class="col-md-1"><button class="btn btn-primary" (click)="addLine()">Add</button></div>
         </div>
-        <button *ngIf="order.orderType === 'Purchase'" class="btn btn-sm btn-outline-primary mb-2"
-            (click)="showItem=true">+ New Item</button>
+
 
         <div class="border rounded p-3 mb-3" *ngIf="showItem">
             <h5>New Item</h5>
+
             <div class="row g-2">
-                <div class="col-md-3"><input class="form-control" placeholder="Item code"
-                        [(ngModel)]="newItem.itemCode"></div>
-                <div class="col-md-3"><input class="form-control" placeholder="Item name"
-                        [(ngModel)]="newItem.itemName"></div>
-                <div class="col-md-2"><input class="form-control" placeholder="UOM" [(ngModel)]="newItem.itemUOM"></div>
-                <div class="col-md-2"><input type="number" class="form-control" placeholder="Purchase price"
-                        [(ngModel)]="newItem.purchasePrice"></div>
-                <div class="col-md-2"><input type="number" class="form-control" placeholder="Sale price"
-                        [(ngModel)]="newItem.salePrice"></div>
+                <div class="col-md-3">
+                    <input class="form-control" placeholder="Item code" [(ngModel)]="newItem.itemCode">
+                </div>
+
+                <div class="col-md-3">
+                    <input class="form-control" placeholder="Item name" [(ngModel)]="newItem.itemName">
+                </div>
+
+                <div class="col-md-2">
+                    <input class="form-control" placeholder="Quantity" [(ngModel)]="newItem.itemUOM">
+                </div>
+
+                <div class="col-md-2">
+                    <input type="number" class="form-control" placeholder="Purchase price"
+                        [(ngModel)]="newItem.purchasePrice">
+                </div>
+
+                <div class="col-md-2">
+                    <input type="number" class="form-control" placeholder="Sale price" [(ngModel)]="newItem.salePrice">
+                </div>
             </div>
-            <button class="btn btn-success mt-2" (click)="saveItem()">Save Item</button>
-            <button class="btn btn-secondary mt-2 ms-1" (click)="closeItems()">Close</button><!-- showItem=false -->
+
+            <!-- Buttons aligned right -->
+            <div class="d-flex justify-content-end mt-3">
+                <button class="btn btn-success" (click)="saveItem()">
+                    Save
+                </button>
+
+                <button class="btn btn-secondary ms-2" (click)="closeItems()">
+                    Close
+                </button>
+            </div>
         </div>
 
         <div class="table-responsive">
@@ -149,14 +247,14 @@
                 <div class="d-flex justify-content-between"><span>Discount</span><b>{{discount | number:'1.2-2'}}</b>
                 </div>
                 <hr>
-                <div class="d-flex justify-content-between fs-5"><span>Net Total</span><b>{{total | number:'1.2-2'}}</b>
+                <div class="d-flex justify-content-between"><span>Net Total</span><b>{{total | number:'1.2-2'}}</b>
                 </div>
 
-                <div class="d-flex justify-content-between fs-5"><span>Tax</span><b>{{taxAmountCal |
+                <div class="d-flex justify-content-between"><span>Tax</span><b>{{taxAmountCal |
                         number:'1.2-2'}}</b>
                 </div>
 
-                <div class="d-flex justify-content-between fs-5"><span>Payable</span><b>{{total + taxAmountCal |
+                <div class="d-flex justify-content-between"><span>Payable</span><b>{{total + taxAmountCal |
                         number:'1.2-2'}}</b>
                 </div>
             </div>
