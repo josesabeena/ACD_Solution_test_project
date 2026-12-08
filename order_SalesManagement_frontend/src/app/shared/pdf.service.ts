@@ -8,348 +8,166 @@ import autoTable from 'jspdf-autotable';
 })
 export class PdfService {
 
-  /*   generateOrderPDF(order: any): void {
-  
-      const doc = new jsPDF('p', 'mm', 'a4');
-  
-      // PDF Title
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(18);
-      doc.text('ORDER DETAILS', 14, 20);
-  
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(10);
-  
-      // Order Header Details
-      doc.text(`Order No: ${order.orderNo || ''}`, 14, 30);
-      doc.text(`Order Date: ${order.orderDate || ''}`, 14, 36);
-      doc.text(`Account: ${order.accountName || ''}`, 14, 42);
-  
-      // Calculate totals
-      const totalAmount = order.items.reduce(
-        (sum: number, x: any) => sum + Number(x.amount || 0), 0
-      );
-  
-      const totalDiscount = order.items.reduce(
-        (sum: number, x: any) => sum + Number(x.discount || 0), 0
-      );
-  
-      const netTotal = totalAmount - totalDiscount;
-  
-      // Table data
-      const tableData = order.items.map((item: any) => [
-        item.itemName,
-        item.uom,
-        item.qty,
-        this.formatAmount(item.price),
-        this.formatAmount(item.amount),
-        this.formatAmount(item.discount),
-        this.formatAmount(item.total)
-      ]);
-  
-      // Generate table
-      autoTable(doc, {
-        startY: 52,
-  
-        head: [[
-          'Item',
-          'UOM',
-          'Qty',
-          'Price',
-          'Amount',
-          'Discount',
-          'Total'
-        ]],
-  
-        body: tableData,
-  
-        theme: 'grid',
-  
-        styles: {
-          font: 'helvetica',
-          fontSize: 9,
-          cellPadding: 4,
-          lineColor: [210, 215, 220],
-          lineWidth: 0.2,
-          textColor: [30, 30, 30]
-        },
-  
-        headStyles: {
-          fillColor: [255, 255, 255],
-          textColor: [0, 0, 0],
-          fontStyle: 'bold',
-          fontSize: 10
-        },
-  
-        columnStyles: {
-          0: { cellWidth: 42 },
-          1: { cellWidth: 20 },
-          2: { cellWidth: 15, halign: 'right' },
-          3: { cellWidth: 27, halign: 'right' },
-          4: { cellWidth: 27, halign: 'right' },
-          5: { cellWidth: 27, halign: 'right' },
-          6: { cellWidth: 27, halign: 'right' }
-        },
-  
-        margin: {
-          left: 14,
-          right: 14
-        }
-      });
-  
-      // Get table ending position
-      const finalY = (doc as any).lastAutoTable.finalY;
-  
-      // Summary section
-      const rightX = 196;
-      const labelX = 145;
-  
-      let summaryY = finalY + 15;
-  
-      doc.setFontSize(11);
-      doc.setFont('helvetica', 'normal');
-  
-      doc.text('Amount', labelX, summaryY);
-      doc.text(this.formatAmount(totalAmount), rightX, summaryY, {
-        align: 'right'
-      });
-  
-      summaryY += 9;
-  
-      doc.text('Discount', labelX, summaryY);
-      doc.text(this.formatAmount(totalDiscount), rightX, summaryY, {
-        align: 'right'
-      });
-  
-      // Divider
-      summaryY += 8;
-  
-      doc.setDrawColor(190, 190, 190);
-      doc.line(labelX, summaryY, rightX, summaryY);
-  
-      // Net Total
-      summaryY += 13;
-  
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(14);
-  
-      doc.text('Net Total', labelX, summaryY);
-      doc.text(this.formatAmount(netTotal), rightX, summaryY, {
-        align: 'right'
-      });
-  
-      // Save PDF
-      // doc.save(`Order_${order.orderNo || 'Report'}.pdf`);
-  
-      // view pdf
-      const pdfBlob = doc.output('blob');
-  
-      const pdfUrl = URL.createObjectURL(pdfBlob);
-  
-      window.open(pdfUrl, '_blank');
-    } */
-
-
-  /*   generateOrderPDF(order: any): void {
-  
-      const doc = new jsPDF('p', 'mm', 'a4');
-  
-      // PDF Title
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(18);
-      doc.text('ORDER DETAILS', 14, 20);
-  
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(10);
-  
-      // Order Header
-      doc.text(`Order No: ${order.orderNo || ''}`, 14, 32);
-  
-      const orderDate = order.orderDate
-        ? new Date(order.orderDate).toLocaleDateString('en-IN')
-        : '';
-  
-      doc.text(`Order Date: ${orderDate}`, 14, 39);
-      doc.text(`Order Type: ${order.orderType || ''}`, 14, 46);
-      doc.text(`Account: ${order.accountName || ''}`, 14, 53);
-  
-      // doc.text(`Reference: ${order.reference || '-'}`, 14, 60);
-      // doc.text(`Narration: ${order.narration || '-'}`, 14, 67);
-  
-      // Order Details
-      const details = order.details || [];
-  
-      // Table Data
-      const tableData = details.map((item: any, index: number) => [
-        index + 1,
-        item.itemCode || '',
-        item.itemName || '',
-        item.itemUOM || '',
-        item.quantity || 0,
-        this.formatAmount(item.unitPrice),
-        this.formatAmount(item.itemAmount),
-        this.formatAmount(item.discount),
-        this.formatAmount(item.totalAmount)
-      ]);
-  
-      // Generate Table
-      autoTable(doc, {
-  
-        startY: 75,
-  
-        head: [[
-          'S.No',
-          'Code',
-          'Item Name',
-          'UOM',
-          'Qty',
-          'Price',
-          'Amount',
-          'Discount',
-          'Total'
-        ]],
-  
-        body: tableData,
-  
-        theme: 'grid',
-  
-        styles: {
-          font: 'helvetica',
-          fontSize: 8,
-          cellPadding: 3,
-          lineColor: [210, 215, 220],
-          lineWidth: 0.2,
-          textColor: [30, 30, 30]
-        },
-  
-        headStyles: {
-          fillColor: [255, 255, 255],
-          textColor: [0, 0, 0],
-          fontStyle: 'bold',
-          fontSize: 8
-        },
-  
-        columnStyles: {
-          0: { cellWidth: 10, halign: 'center' },
-          1: { cellWidth: 19 },
-          2: { cellWidth: 35 },
-          3: { cellWidth: 13 },
-          4: { cellWidth: 12, halign: 'right' },
-          5: { cellWidth: 22, halign: 'right' },
-          6: { cellWidth: 22, halign: 'right' },
-          7: { cellWidth: 20, halign: 'right' },
-          8: { cellWidth: 22, halign: 'right' }
-        },
-  
-        margin: {
-          left: 14,
-          right: 14,
-          bottom: 20
-        }
-      });
-  
-      // Summary
-      const finalY = (doc as any).lastAutoTable.finalY;
-  
-      const labelX = 145;
-      const rightX = 196;
-  
-      let summaryY = finalY + 15;
-  
-      const totalAmount = Number(order.itemAmount || 0);
-      const totalDiscount = Number(order.discount || 0);
-      const netTotal = Number(order.totalAmount || 0);
-  
-      doc.setFontSize(10);
-      doc.setFont('helvetica', 'normal');
-  
-      doc.text('Total Amount', labelX, summaryY);
-      doc.text(this.formatAmount(totalAmount), rightX, summaryY, {
-        align: 'right'
-      });
-  
-      summaryY += 8;
-  
-      doc.text('Total Discount', labelX, summaryY);
-      doc.text(this.formatAmount(totalDiscount), rightX, summaryY, {
-        align: 'right'
-      });
-  
-      summaryY += 8;
-  
-      doc.setDrawColor(190, 190, 190);
-      doc.line(labelX, summaryY, rightX, summaryY);
-  
-      summaryY += 10;
-  
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(13);
-  
-      doc.text('Net Total', labelX, summaryY);
-      doc.text(this.formatAmount(netTotal), rightX, summaryY, {
-        align: 'right'
-      });
-  
-      // Save / Preview PDF
-      const pdfBlob = doc.output('blob');
-      const pdfUrl = URL.createObjectURL(pdfBlob);
-  
-      window.open(pdfUrl, '_blank');
-  
-    } */
-
   generateOrderPDF(order: any): void {
 
     const doc = new jsPDF('p', 'mm', 'a4');
 
-    // PDF Title
+    const pageWidth = doc.internal.pageSize.getWidth();
+    const pageHeight = doc.internal.pageSize.getHeight();
+
+    const margin = 12;
+
+    // ----------------------------------
+    // COLOR THEME
+    // ----------------------------------
+
+    const headerColor: [number, number, number] = [197, 212, 223];
+    const borderColor: [number, number, number] = [110, 125, 135];
+    const textColor: [number, number, number] = [30, 37, 43];
+
+    // ----------------------------------
+    // PDF TITLE
+    // ----------------------------------
+
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(18);
-    doc.text('ORDER DETAILS', 14, 20);
+    doc.setFontSize(15);
+    doc.setTextColor(...textColor);
 
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(10);
+    const invoiceTitle = `${order.orderType || ''} Invoice`;
 
-    // Order Header
-    doc.text(`Order No: ${order.orderNo || ''}`, 14, 32);
+    doc.text(invoiceTitle, pageWidth / 2, 17, {
+      align: 'center'
+    });
+
+    // ----------------------------------
+    // ORDER DATE
+    // ----------------------------------
 
     const orderDate = order.orderDate
-      ? new Date(order.orderDate).toLocaleDateString('en-IN')
+      ? new Date(order.orderDate)
+        .toLocaleDateString('en-GB', {
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric'
+        })
+        .replace(/ /g, '-')
       : '';
 
-    doc.text(`Order Date: ${orderDate}`, 14, 39);
-    doc.text(`Order Type: ${order.orderType || ''}`, 14, 46);
-    doc.text(`Account: ${order.accountName || ''}`, 14, 53);
+    // ----------------------------------
+    // ORDER HEADER INFORMATION
+    // ----------------------------------
 
-    // doc.text(`Reference: ${order.reference || '-'}`, 14, 60);
-    // doc.text(`Narration: ${order.narration || '-'}`, 14, 67);
+    autoTable(doc, {
 
-    // Order Details
+      startY: 22,
+
+      margin: {
+        left: margin,
+        right: margin
+      },
+
+      body: [
+        [
+          'Order No.',
+          order.orderNo || '',
+          'Order Date',
+          orderDate
+        ],
+        [
+          'Order Type',
+          order.orderType || '',
+          'Account',
+          order.accountName || ''
+        ]
+      ],
+
+      theme: 'grid',
+
+      styles: {
+        font: 'helvetica',
+        fontSize: 8,
+        cellPadding: {
+          top: 1.5,
+          bottom: 1.5,
+          left: 2,
+          right: 2
+        },
+        lineColor: borderColor,
+        lineWidth: 0.2,
+        textColor: textColor,
+        minCellHeight: 7,
+        valign: 'middle'
+      },
+
+      columnStyles: {
+        0: {
+          cellWidth: 30,
+          fillColor: headerColor,
+          fontStyle: 'bold'
+        },
+        1: {
+          cellWidth: 62
+        },
+        2: {
+          cellWidth: 30,
+          fillColor: headerColor,
+          fontStyle: 'bold'
+        },
+        3: {
+          cellWidth: 64
+        }
+      }
+
+    });
+
+    // ----------------------------------
+    // ITEM DETAILS
+    // ----------------------------------
+
     const details = order.details || [];
 
-    // Table Data
     const tableData = details.map((item: any, index: number) => [
+
       index + 1,
       item.itemCode || '',
       item.itemName || '',
       item.itemUOM || '',
-      item.quantity || 0,
+      Number(item.quantity || 0).toFixed(3),
       this.formatAmount(item.unitPrice),
-      this.formatAmount(item.itemAmount),
+
+      this.formatAmount(
+        item.itemAmount ??
+        (Number(item.quantity || 0) * Number(item.unitPrice || 0))
+      ),
+
       this.formatAmount(item.discount),
-      this.formatAmount(item.tax),
+      this.formatAmount(item.tax ?? item.itemTax),
       this.formatAmount(item.totalAmount)
+
     ]);
 
-    // Generate Table
+    const itemStartY = (doc as any).lastAutoTable.finalY + 5;
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(9);
+    doc.setTextColor(...textColor);
+
+    doc.text('Item Details :', margin, itemStartY);
+
     autoTable(doc, {
 
-      startY: 75,
+      startY: itemStartY + 2,
+
+      margin: {
+        left: margin,
+        right: margin,
+        bottom: 20
+      },
 
       head: [[
-        'S.No',
+        'Sl.',
         'Code',
-        'Item Name',
+        'Description',
         'UOM',
         'Qty',
         'Price',
@@ -365,53 +183,57 @@ export class PdfService {
 
       styles: {
         font: 'helvetica',
-        fontSize: 8,
-        cellPadding: 3,
-        lineColor: [210, 215, 220],
+        fontSize: 7,
+        cellPadding: {
+          top: 1.5,
+          bottom: 1.5,
+          left: 2,
+          right: 2
+        },
+        lineColor: borderColor,
         lineWidth: 0.2,
-        textColor: [30, 30, 30]
+        textColor: textColor,
+        minCellHeight: 6,
+        valign: 'middle',
+        overflow: 'linebreak'
       },
 
       headStyles: {
-        fillColor: [255, 255, 255],
-        textColor: [0, 0, 0],
+        fillColor: headerColor,
+        textColor: textColor,
         fontStyle: 'bold',
-        fontSize: 8
+        halign: 'center',
+        fontSize: 7,
+        minCellHeight: 7
       },
 
       columnStyles: {
-        0: { cellWidth: 9, halign: 'center' },
-        1: { cellWidth: 16 },
-        2: { cellWidth: 30 },
-        3: { cellWidth: 10 },
-        4: { cellWidth: 10, halign: 'right' },
-        5: { cellWidth: 19, halign: 'right' },
-        6: { cellWidth: 20, halign: 'right' },
-        7: { cellWidth: 19, halign: 'right' },
-        8: { cellWidth: 19, halign: 'right' },
-        9: { cellWidth: 21, halign: 'right' }
-      },
 
-      margin: {
-        left: 14,
-        right: 14,
-        bottom: 20
+        0: { cellWidth: 9, halign: 'center' },
+        1: { cellWidth: 19, halign: 'center' },
+        2: { cellWidth: 39, halign: 'left' },
+        3: { cellWidth: 12, halign: 'center' },
+        4: { cellWidth: 11, halign: 'right' },
+        5: { cellWidth: 20, halign: 'right' },
+        6: { cellWidth: 20, halign: 'right' },
+        7: { cellWidth: 18, halign: 'right' },
+        8: { cellWidth: 17, halign: 'right' },
+        9: { cellWidth: 21, halign: 'right' }
+
       }
+
     });
 
-    // Summary
-    // Summary
-    const finalY = (doc as any).lastAutoTable.finalY;
+    // ----------------------------------
+    // CALCULATE TOTALS
+    // ----------------------------------
 
-    const labelX = 135;
-    const rightX = 196;
-
-    let summaryY = finalY + 15;
-
-    // Calculate totals from order details
     const totalAmount = details.reduce(
       (sum: number, item: any) =>
-        sum + Number(item.itemAmount || (item.quantity * item.unitPrice) || 0),
+        sum + Number(
+          item.itemAmount ??
+          (Number(item.quantity || 0) * Number(item.unitPrice || 0))
+        ),
       0
     );
 
@@ -432,73 +254,198 @@ export class PdfService {
 
     const taxAmount = details.reduce(
       (sum: number, item: any) =>
-        sum + Number(item.itemTax ?? item.tax ?? 0),
+        sum + Number(item.tax ?? item.itemTax ?? 0),
       0
     );
 
     const payable = netTotal + taxAmount;
 
-    // Summary styling
-    doc.setFontSize(10);
-    doc.setFont('helvetica', 'normal');
+    // ----------------------------------
+    // SUMMARY SECTION
+    // ----------------------------------
 
-    doc.text('Amount', labelX, summaryY);
-    doc.text(this.formatAmount(totalAmount), rightX, summaryY, {
-      align: 'right'
+    let summaryY = (doc as any).lastAutoTable.finalY + 5;
+
+    if (summaryY + 65 > pageHeight - 20) {
+      doc.addPage();
+      summaryY = 20;
+    }
+
+    const summaryWidth = 72;
+    const summaryX = pageWidth - margin - summaryWidth;
+
+    autoTable(doc, {
+
+      startY: summaryY,
+
+      margin: {
+        left: summaryX,
+        right: margin
+      },
+
+      tableWidth: summaryWidth,
+
+      body: [
+        ['Amount', this.formatAmount(totalAmount)],
+        ['Less: Discount', this.formatAmount(totalDiscount)],
+        ['Net Total', this.formatAmount(netTotal)],
+        ['Tax', this.formatAmount(taxAmount)],
+        ['PAYABLE', this.formatAmount(payable)]
+      ],
+
+      theme: 'grid',
+
+      styles: {
+        font: 'helvetica',
+        fontSize: 8,
+        cellPadding: {
+          top: 1.5,
+          bottom: 1.5,
+          left: 2,
+          right: 2
+        },
+        lineColor: borderColor,
+        lineWidth: 0.2,
+        textColor: textColor,
+        minCellHeight: 6,
+        valign: 'middle'
+      },
+
+      columnStyles: {
+        0: {
+          cellWidth: 37,
+          halign: 'left'
+        },
+        1: {
+          cellWidth: 35,
+          halign: 'right',
+          fontStyle: 'bold'
+        }
+      },
+
+      didParseCell: (data: any) => {
+
+        // Net Total
+        if (data.row.index === 2) {
+          data.cell.styles.fillColor = [237, 242, 245];
+          data.cell.styles.fontStyle = 'bold';
+        }
+
+        // Payable
+        if (data.row.index === 4) {
+          data.cell.styles.fillColor = headerColor;
+          data.cell.styles.fontStyle = 'bold';
+          data.cell.styles.fontSize = 9;
+          data.cell.styles.minCellHeight = 8;
+        }
+
+      }
+
     });
 
-    summaryY += 8;
+    // ----------------------------------
+    // SIGNATURE SECTION
+    // ----------------------------------
 
-    doc.text('Discount', labelX, summaryY);
-    doc.text(this.formatAmount(totalDiscount), rightX, summaryY, {
-      align: 'right'
-    });
+    let signatureY = (doc as any).lastAutoTable.finalY + 15;
 
-    summaryY += 8;
+    if (signatureY + 12 > pageHeight - 20) {
+      doc.addPage();
+      signatureY = 25;
+    }
 
-    doc.setDrawColor(190, 190, 190);
-    doc.line(labelX, summaryY, rightX, summaryY);
+    const leftSignatureX = margin;
+    const rightSignatureX = pageWidth - margin - 65;
 
-    summaryY += 8;
+    doc.setDrawColor(...borderColor);
+    doc.setLineWidth(0.3);
+
+    // Authorized Signature
+
+    /* doc.line(
+      leftSignatureX,
+      signatureY,
+      leftSignatureX + 65,
+      signatureY
+    );
 
     doc.setFont('helvetica', 'bold');
+    doc.setFontSize(8);
+    doc.setTextColor(...textColor);
 
-    doc.text('Net Total', labelX, summaryY);
-    doc.text(this.formatAmount(netTotal), rightX, summaryY, {
-      align: 'right'
-    });
+    doc.text(
+      'Authorized Signature',
+      leftSignatureX + 32.5,
+      signatureY + 5,
+      { align: 'center' }
+    );
 
-    summaryY += 8;
+    // Customer Signature
 
-    doc.setFont('helvetica', 'normal');
+    doc.line(
+      rightSignatureX,
+      signatureY,
+      rightSignatureX + 65,
+      signatureY
+    );
 
-    doc.text('Tax', labelX, summaryY);
-    doc.text(this.formatAmount(taxAmount), rightX, summaryY, {
-      align: 'right'
-    });
+    doc.text(
+      'Customer Signature',
+      rightSignatureX + 32.5,
+      signatureY + 5,
+      { align: 'center' }
+    );
+ */
+    // ----------------------------------
+    // FOOTER - ALL PAGES
+    // ----------------------------------
 
-    summaryY += 8;
+    /* const pageCount = doc.getNumberOfPages();
 
-    doc.setDrawColor(190, 190, 190);
-    doc.line(labelX, summaryY, rightX, summaryY);
+    for (let i = 1; i <= pageCount; i++) {
 
-    summaryY += 9;
+      doc.setPage(i);
 
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(13);
+      doc.setDrawColor(...borderColor);
+      doc.setLineWidth(0.2);
 
-    doc.text('Payable', labelX, summaryY);
-    doc.text(this.formatAmount(payable), rightX, summaryY, {
-      align: 'right'
-    });
+      doc.line(
+        margin,
+        pageHeight - 12,
+        pageWidth - margin,
+        pageHeight - 12
+      );
 
-    // Save / Preview PDF
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(7);
+      doc.setTextColor(80, 80, 80);
+
+      doc.text(
+        `Order No: ${order.orderNo || ''}`,
+        margin,
+        pageHeight - 7
+      );
+
+      doc.text(
+        `Page ${i} of ${pageCount}`,
+        pageWidth - margin,
+        pageHeight - 7,
+        { align: 'right' }
+      );
+
+    } */
+
+    // ----------------------------------
+    // PDF PREVIEW
+    // ----------------------------------
+
     const pdfBlob = doc.output('blob');
     const pdfUrl = URL.createObjectURL(pdfBlob);
 
     window.open(pdfUrl, '_blank');
 
   }
+
   private formatAmount(value: number): string {
     return Number(value || 0).toLocaleString('en-IN', {
       minimumFractionDigits: 2,
