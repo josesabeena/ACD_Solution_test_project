@@ -6,6 +6,7 @@ import { ApiUrls } from 'src/app/shared/services/apiEndpoints';
 import { CommonService } from 'src/app/shared/services/common.service';
 import { environment } from 'src/environments/environment';
 import * as pdfjsLib from 'pdfjs-dist';
+import { empty } from 'rxjs';
 (pdfjsLib as any).GlobalWorkerOptions.workerSrc = 'assets/pdf.worker.min.js';
 @Component({
   selector: 'app-order-form',
@@ -762,6 +763,9 @@ export class OrderFormComponent implements OnInit {
      event.target.value = '';
    } */
   async uploadPDF(event: any) {
+
+    this.emptyOrder();
+    this.order.details = [];
     const input = event.target as HTMLInputElement;
     const file = input.files?.[0];
     if (!file) return;
@@ -878,13 +882,110 @@ export class OrderFormComponent implements OnInit {
   }
   pendingPdf: any = null;
 
-  async applyPdfToOrder(pdf: any): Promise<void> {
+  /*   async applyPdfToOrder(pdf: any): Promise<void> {
+  
+      // 1. Validate order type against the one selected on the screen
+      const pdfType = this.findOrderType(pdf.orderType);
+  
+      if (!pdfType) {
+        this.alert.warning(`Invalid order type "${pdf.orderType}" in PDF.`);
+        return;
+      }
+  
+      if (this.order.orderType) {
+        const selectedType = this.findOrderType(this.order.orderType);
+  
+        if (!selectedType || selectedType.id !== pdfType.id) {
+          this.alert.warning(
+            `Invalid order type. Selected: ${selectedType?.text ?? this.order.orderType}, PDF: ${pdf.orderType}.`
+          );
+          return;
+        }
+      }
+  
+  
+      // 1. Order date 
+      this.order.orderDate = this.toInputDate(pdf.orderDate);
+      this.order.orderNo = pdf.orderNo;
+      this.orderId = pdf.orderNo;
+      // 2. Order type
+      const type = this.orderTypes.find((t: any) =>
+        [t.id, t.text].some(v => String(v).toLowerCase() === pdf.orderType.toLowerCase())
+      );
+  
+  
+  
+      if (!type) {
+        this.alert.warning(`Order type "${pdf.orderType}" not found.`);
+        return;
+      }
+  
+      this.order.orderType = type.id;
+      await this.selectOrderType(type);      // loads accounts / items for this type
+  
+      // 3. Account
+      const account = this.accounts.find((a: any) =>
+        a.accountName?.trim().toLowerCase() === pdf.accountName.trim().toLowerCase()
+      );
+  
+      if (!account) {
+        // Keep parsed data, open the New Account form with the name filled in
+        this.pendingPdf = pdf;
+        this.showAccount = true;
+        this.newAccount.accountName = pdf.accountName;
+        this.alert.warning(
+          `"${pdf.accountName}" is not in your accounts. Save the account to continue.`
+        );
+        return;
+      }
+  
+      this.order.accountID = account.accountID;
+      await this.selectAccount(account);
+  
+      // 4. Item lines
+      const missing: string[] = [];
+  
+      const lines = pdf.details.map((row: any) => {
+        const master = this.availableItems?.find((i: any) => i.itemCode === row.itemCode);
+        if (!master) missing.push(row.itemCode);
+  
+        return {
+          itemID: master?.itemID,
+          itemCode: row.itemCode,
+          itemName: master?.itemName ?? row.itemName,
+          itemUOM: master?.itemUOM ?? row.itemUOM,
+          quantity: row.quantity,
+          unitPrice: row.unitPrice,
+          itemAmount: row.amount,
+          discount: row.discount,
+          tax: row.tax,
+          totalAmount: row.amount - row.discount   // tax is added only in Payable
+        };
+      });
+  
+      this.order.details = lines;                  // new array reference => table refreshes
+      this.recalcTotals();
+      this.refreshAvailableItems();
+      this.pendingPdf = null;
+  
+      if (missing.length) {
+        this.alert.warning(`Items not in item master: ${missing.join(', ')}`);
+      } else {
+        this.alert.success('PDF data loaded. Review and click Save.');
+      }
+    } */
 
+  async applyPdfToOrder(pdf: any): Promise<void> {
+    this.order.details = []
+    this.orderId = 0;
+    this.order.accountID = ''
     // 1. Validate order type against the one selected on the screen
     const pdfType = this.findOrderType(pdf.orderType);
 
     if (!pdfType) {
       this.alert.warning(`Invalid order type "${pdf.orderType}" in PDF.`);
+      this.emptyOrder();
+      this.order.details = []
       return;
     }
 
@@ -895,37 +996,30 @@ export class OrderFormComponent implements OnInit {
         this.alert.warning(
           `Invalid order type. Selected: ${selectedType?.text ?? this.order.orderType}, PDF: ${pdf.orderType}.`
         );
+        this.emptyOrder();
+        this.order.details = []
+
         return;
       }
     }
 
-
-    // 1. Order date 
+    // 2. Order date and order no
     this.order.orderDate = this.toInputDate(pdf.orderDate);
     this.order.orderNo = pdf.orderNo;
-    this.orderId = pdf.orderNo;
-    // 2. Order type
-    const type = this.orderTypes.find((t: any) =>
-      [t.id, t.text].some(v => String(v).toLowerCase() === pdf.orderType.toLowerCase())
-    );
+    this.orderId = pdf.orderNo;   // see note below
 
-
-
-    if (!type) {
-      this.alert.warning(`Order type "${pdf.orderType}" not found.`);
-      return;
+    // 3. Order type (load accounts / items only if the user hasn't selected it yet)
+    if (!this.order.orderType) {
+      this.order.orderType = pdfType.id;
+      await this.selectOrderType(pdfType);
     }
 
-    this.order.orderType = type.id;
-    await this.selectOrderType(type);      // loads accounts / items for this type
-
-    // 3. Account
+    // 4. Account
     const account = this.accounts.find((a: any) =>
       a.accountName?.trim().toLowerCase() === pdf.accountName.trim().toLowerCase()
     );
 
     if (!account) {
-      // Keep parsed data, open the New Account form with the name filled in
       this.pendingPdf = pdf;
       this.showAccount = true;
       this.newAccount.accountName = pdf.accountName;
@@ -938,14 +1032,31 @@ export class OrderFormComponent implements OnInit {
     this.order.accountID = account.accountID;
     await this.selectAccount(account);
 
-    // 4. Item lines
+    // 5. Item lines
     const missing: string[] = [];
+    const outOfStock: string[] = [];
+    const lines: any[] = [];
 
-    const lines = pdf.details.map((row: any) => {
-      const master = this.availableItems?.find((i: any) => i.itemCode === row.itemCode);
-      if (!master) missing.push(row.itemCode);
+    // Stock only matters when selling, not buying
+    // const checkStock = this.order.orderType !== 'Purchase';
 
-      return {
+    // Set to true to check stock for every order type
+    const checkStock = true;
+
+    for (const row of pdf.details) {
+      const master = this.items?.find((i: any) => i.itemCode === row.itemCode);
+
+      if (!master) {
+        missing.push(row.itemCode);
+      }
+
+      // Skip items with zero stock
+      if (checkStock && master && Number(master.stockQty) <= 0) {
+        outOfStock.push(`${row.itemName} (${row.itemCode})`);
+        continue;
+      }
+
+      lines.push({
         itemID: master?.itemID,
         itemCode: row.itemCode,
         itemName: master?.itemName ?? row.itemName,
@@ -955,22 +1066,59 @@ export class OrderFormComponent implements OnInit {
         itemAmount: row.amount,
         discount: row.discount,
         tax: row.tax,
-        totalAmount: row.amount - row.discount   // tax is added only in Payable
-      };
-    });
+        totalAmount: row.amount - row.discount
+      });
+    }
+    /*   for (const row of pdf.details) {
+        const master = this.items?.find((i: any) => i.itemCode === row.itemCode);
+  
+        if (!master) {
+          missing.push(row.itemCode);
+        }
+  
+        // Skip items with zero stock
+        console.log("master", master)
+        if (checkStock && master && Number(master.stockQuantity) <= 0) {
+  
+          outOfStock.push(`${master.itemName} (${row.itemCode})`);
+          continue;
+        }
+  
+        lines.push({
+          itemID: master?.itemID,
+          itemCode: row.itemCode,
+          itemName: master?.itemName ?? row.itemName,
+          itemUOM: master?.itemUOM ?? row.itemUOM,
+          quantity: row.quantity,
+          unitPrice: row.unitPrice,
+          itemAmount: row.amount,
+          discount: row.discount,
+          tax: row.tax,
+          totalAmount: row.amount - row.discount
+        });
+      } */
 
-    this.order.details = lines;                  // new array reference => table refreshes
+    this.pendingPdf = null;
+
+    if (outOfStock.length) {
+      this.alert.error(`Stock is 0, these items were not added: ${outOfStock.join(', ')}`);
+    }
+
+    if (!lines.length) {
+      return;   // nothing to load
+    }
+
+    this.order.details = lines;
+    this.selectedItemId = {};
     this.recalcTotals();
     this.refreshAvailableItems();
-    this.pendingPdf = null;
 
     if (missing.length) {
       this.alert.warning(`Items not in item master: ${missing.join(', ')}`);
-    } else {
+    } else if (!outOfStock.length) {
       this.alert.success('PDF data loaded. Review and click Save.');
     }
   }
-
   private toInputDate(value: string): string {
     // "07-Dec-2026" -> "2026-12-07"
     const months: any = {
